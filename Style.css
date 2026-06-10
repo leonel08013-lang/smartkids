@@ -1,0 +1,194 @@
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4ff;
+    color: #1e293b;
+}
+
+
+header {
+    background: #1d4ed8;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: white;
+    font-size: 22px;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: white;
+}
+
+
+.hero {
+    background: #2563eb;
+    padding: 60px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero .texto {
+    color: white;
+    max-width: 480px;
+}
+
+.hero .texto h2 {
+    font-size: 28px;
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+
+.hero .texto p {
+    font-size: 16px;
+    opacity: 0.9;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.botones {
+    display: flex;
+    gap: 12px;
+}
+
+.botones button {
+    padding: 12px 24px;
+    width: auto;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    background: white;
+    color: #2563eb;
+    border: none;
+}
+
+.botones .btn2 {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+
+.login {
+    background: white;
+    padding: 36px;
+    border-radius: 16px;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.login h3 {
+    font-size: 18px;
+    color: #1e293b;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.login input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.login input:focus {
+    border-color: #2563eb;
+}
+
+.loginbtn {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.loginbtn:hover {
+    background: #1d4ed8;
+}
+
+
+.funciones {
+    padding: 60px 40px;
+    text-align: center;
+    background: white;
+}
+
+.funciones h2 {
+    font-size: 24px;
+    margin-bottom: 32px;
+    color: #1e293b;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.card {
+    background: #f8faff;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: left;
+}
+
+.card h3 {
+    color: #2563eb;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.6;
+}
+
+
+footer {
+    background: #1e293b;
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 20px 40px;
+    font-size: 14px;
+}
+.login form{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
