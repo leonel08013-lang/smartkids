@@ -1,0 +1,22 @@
+# Credenciales reales
+conexion.php
+test_conexion.php
+.env
+
+# Registros generados
+logs/*.log
+
+# Dependencias instalables con Composer
+vendor/
+
+# Copias y archivos temporales
+*.zip
+*.rar
+*.bak
+*.tmp
+
+# Editores y sistema
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

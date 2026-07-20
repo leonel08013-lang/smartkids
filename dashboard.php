@@ -200,7 +200,150 @@ $meses_es = ['','enero','febrero','marzo','abril','mayo','junio','julio','agosto
 
         .vacio { padding: 30px; text-align: center; color: var(--subtexto); font-size: 13px; font-weight: 600; }
         .alerta-permiso { background: #fee2e2; border: 1.5px solid #fca5a5; color: #991b1b; padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 14px; margin-bottom: 20px; }
-    </style>
+    
+/* ======================================================
+   SMARTKIDS ASSIST — TEMA MEJORADO (inyectado automáticamente)
+   ====================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root{
+    --azul:#2f6ef2; --azul-dark:#1d4ed8; --azul-light:#eaf1ff;
+    --verde:#0fb981; --verde-dark:#059669; --verde-light:#e3faf1;
+    --rojo:#f0455a; --rojo-dark:#dc2626; --rojo-light:#ffe9ec;
+    --amarillo:#f7b733; --amarillo-dark:#b45309; --amarillo-light:#fff6e0;
+    --naranja:#fb8c3c; --morado:#8b5cf6; --morado-dark:#6d28d9;
+    --gris-bg:#f3f6fd; --blanco:#ffffff;
+    --texto:#1e2a3b; --subtexto:#6b7789;
+    --sombra: 0 4px 18px rgba(31,58,120,.08);
+    --sombra-hover: 0 10px 28px rgba(31,58,120,.16);
+    --radio: 18px;
+}
+
+html{scroll-behavior:smooth;}
+body{
+    background:
+        radial-gradient(circle at 4% 0%, rgba(47,110,242,.08), transparent 40%),
+        radial-gradient(circle at 100% 0%, rgba(139,92,246,.08), transparent 40%),
+        var(--gris-bg) !important;
+    -webkit-font-smoothing:antialiased;
+}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#c7d3ef;border-radius:10px;}
+::-webkit-scrollbar-thumb:hover{background:#a9bbea;}
+
+/* ---------- Encabezado ---------- */
+header{
+    background:linear-gradient(120deg, var(--azul) 0%, #4457e8 55%, var(--morado) 130%) !important;
+    box-shadow:0 6px 20px rgba(37,60,180,.28) !important;
+    position:sticky; top:0; z-index:50;
+}
+header h1{
+    font-family:'Baloo 2','Nunito',sans-serif !important;
+    letter-spacing:.3px;
+    display:flex; align-items:center; gap:8px;
+    text-shadow:0 2px 6px rgba(0,0,0,.15);
+}
+.nav-links a{
+    position:relative; overflow:hidden;
+}
+.nav-links a:hover{background:rgba(255,255,255,.22) !important; transform:translateY(-1px);}
+.nav-links a.active{
+    background:rgba(255,255,255,.28) !important;
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);
+}
+.badge-rol{
+    box-shadow:0 2px 6px rgba(0,0,0,.08);
+    transform:scale(1);
+    transition:transform .15s;
+}
+.badge-rol:hover{transform:scale(1.05);}
+.badge-profesor{background:rgba(255,255,255,.18) !important; color:#fff !important; border:1.5px solid rgba(255,255,255,.35) !important;}
+.badge-directora{background:#ede9fe !important; color:#5b21b6 !important; border:1.5px solid #c4b5fd !important;}
+.badge-admin{background:linear-gradient(135deg,#fef08a,#fcd34d) !important; color:#78350f !important; border:1.5px solid #f5b942 !important;}
+.badge-auxiliar{background:linear-gradient(135deg,#cffafe,#a5f3fc) !important; color:#155e75 !important; border:1.5px solid #67e8f9 !important;}
+.btn-logout{backdrop-filter:blur(2px); transition:all .2s;}
+.btn-logout:hover{background:rgba(240,69,90,.55) !important; transform:translateY(-1px);}
+
+/* ---------- Tarjetas / contenedores ---------- */
+.card, .stat-card, .acceso-card, .riesgo-card{
+    border-radius:var(--radio) !important;
+    box-shadow:var(--sombra) !important;
+    border:1px solid rgba(47,110,242,.06);
+    animation:fadeInUp .45s ease both;
+    transition:transform .18s ease, box-shadow .18s ease;
+}
+.stat-card:hover, .acceso-card:hover{
+    transform:translateY(-4px);
+    box-shadow:var(--sombra-hover) !important;
+}
+.acceso-card{position:relative;}
+.acceso-card::after{
+    content:'';position:absolute; inset:0; border-radius:var(--radio);
+    background:linear-gradient(135deg, rgba(255,255,255,.5), transparent 60%);
+    opacity:0; transition:opacity .2s; pointer-events:none;
+}
+.acceso-card:hover::after{opacity:1;}
+.acceso-flecha{font-weight:800;}
+
+@keyframes fadeInUp{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.section-title{
+    font-family:'Baloo 2','Nunito',sans-serif !important;
+    font-size:18px !important;
+    display:flex; align-items:center; gap:6px;
+}
+
+/* ---------- Botones ---------- */
+.btn{
+    box-shadow:0 3px 10px rgba(0,0,0,.10);
+    transition:transform .15s ease, box-shadow .15s ease, filter .15s ease !important;
+}
+.btn:hover{filter:brightness(1.05);}
+.btn-azul{background:linear-gradient(135deg, var(--azul), var(--azul-dark)) !important;}
+.btn-verde{background:linear-gradient(135deg, var(--verde), var(--verde-dark)) !important;}
+.btn-rojo{background:linear-gradient(135deg, var(--rojo), var(--rojo-dark)) !important;}
+.btn-morado{background:linear-gradient(135deg, var(--morado), var(--morado-dark)) !important;}
+.btn-amarillo{background:linear-gradient(135deg, var(--amarillo), var(--amarillo-dark)) !important; color:#78350f !important;}
+
+/* ---------- Alertas ---------- */
+.alerta{box-shadow:0 2px 10px rgba(0,0,0,.05);}
+.alerta-verde{background:var(--verde-light) !important;}
+.alerta-rojo{background:var(--rojo-light) !important;}
+
+/* ---------- Tablas ---------- */
+table{width:100%; border-collapse:collapse;}
+table tbody tr{transition:background .15s;}
+table tbody tr:hover{background:var(--azul-light);}
+table td, table th{padding:12px 14px;}
+.avatar-sm, .perfil-avatar{
+    background:linear-gradient(135deg,#dbeafe,#c7d2fe) !important;
+    color:var(--azul-dark) !important;
+    font-weight:800;
+}
+
+/* ---------- Formularios ---------- */
+.campo input, .campo select, input[type=text], input[type=email], input[type=password], input[type=number], input[type=tel], select, textarea{
+    transition:border-color .18s, box-shadow .18s !important;
+}
+.campo input:focus, .campo select:focus, input:focus, select:focus, textarea:focus{
+    box-shadow:0 0 0 4px rgba(47,110,242,.12) !important;
+}
+
+/* ---------- Estadísticas / iconos ---------- */
+.stat-icon{box-shadow:inset 0 0 0 1px rgba(0,0,0,.03);}
+
+/* ---------- Scroll & responsive niceties ---------- */
+@media (max-width:600px){
+    header{padding:12px 18px !important;}
+    header h1{font-size:17px !important;}
+    .contenedor{padding:0 14px 50px !important;}
+}
+
+</style>
 </head>
 <body>
 

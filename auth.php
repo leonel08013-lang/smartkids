@@ -2,8 +2,12 @@
 if(session_status() === PHP_SESSION_NONE){
     session_start();
 }
+require_once __DIR__ . '/logger.php';
 
 if(!isset($_SESSION['logueado']) || $_SESSION['logueado'] !== true){
+    smartkids_log('WARNING', 'SEGURIDAD', 'Acceso bloqueado por sesión inexistente o inválida', [
+        'recurso' => basename($_SERVER['PHP_SELF'] ?? 'desconocido')
+    ]);
     header("Location: index.php?error=sesion");
     exit();
 }
@@ -23,12 +27,18 @@ function es_auxiliar(){
 }
 function solo_admin(){
     if(!es_admin()){
+        smartkids_log('WARNING', 'SEGURIDAD', 'Acceso bloqueado: se requiere rol administrador', [
+            'recurso' => basename($_SERVER['PHP_SELF'] ?? 'desconocido')
+        ]);
         header("Location: dashboard.php?error=permiso");
         exit();
     }
 }
 function solo_admin_o_auxiliar(){
     if(!es_admin() && !es_auxiliar()){
+        smartkids_log('WARNING', 'SEGURIDAD', 'Acceso bloqueado: se requiere rol administrador o auxiliar', [
+            'recurso' => basename($_SERVER['PHP_SELF'] ?? 'desconocido')
+        ]);
         header("Location: dashboard.php?error=permiso");
         exit();
     }

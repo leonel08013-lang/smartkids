@@ -1,6 +1,7 @@
 <?php
 require_once("auth.php");
 solo_admin_o_auxiliar();
+require_once __DIR__ . "/logger.php";
 include("conexion.php");
 
 $grados_validos = ['Inicial 3 años', 'Inicial 4 años', 'Inicial 5 años'];
@@ -10,6 +11,10 @@ function validar_texto_persona($valor){
 }
 
 function volver_con_error($grado, $codigo){
+    smartkids_log('WARNING', 'ESTUDIANTES', 'Registro de estudiante rechazado por validación', [
+        'campo' => $codigo,
+        'grado' => $grado
+    ]);
     $url = 'estudiantes.php?error_validacion=' . urlencode($codigo);
     if($grado){
         $url .= '&grado=' . urlencode($grado);
@@ -57,9 +62,18 @@ $stmt = $conexion->prepare(
 $stmt->bind_param("ssiss", $nombre, $apellido, $edad, $grado, $whatsapp_padre);
 
 if($stmt->execute()){
+    smartkids_log('INFO', 'ESTUDIANTES', 'Estudiante registrado correctamente', [
+        'estudiante_id' => $conexion->insert_id,
+        'grado' => $grado
+    ]);
     header("Location: estudiantes.php?grado=" . urlencode($redirect_grado) . "&guardado=1");
 } else {
-    echo "Error al guardar: " . $conexion->error;
+    smartkids_log('ERROR', 'ESTUDIANTES', 'Error al registrar estudiante', [
+        'grado' => $grado,
+        'error_sql' => $stmt->error
+    ]);
+    error_log("Error al guardar estudiante: " . $conexion->error);
+    header("Location: estudiantes.php?grado=" . urlencode($redirect_grado) . "&error_validacion=guardar");
 }
 
 $stmt->close();

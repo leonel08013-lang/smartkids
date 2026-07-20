@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="validaciones_smartkids_todos.php"
+         colors="true"
+         testdox="true"
+         cacheDirectory=".phpunit.cache">
+    <testsuites>
+        <testsuite name="SmartKids Momento 3">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

@@ -1,0 +1,11 @@
+{
+  "name": "smartkids/momento3-pruebas",
+  "description": "Pruebas PHPUnit para SMARTKIDS ASSIST - Momento 3 TDD",
+  "type": "project",
+  "require-dev": {
+    "phpunit/phpunit": "^10.5"
+  },
+  "scripts": {
+    "test": "phpunit"
+  }
+}
